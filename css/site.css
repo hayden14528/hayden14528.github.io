@@ -51,10 +51,13 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
 }
 .skip:focus { left: 0; }
 
-/* Wall-scale type: the name and the tagline */
+/* Wall-scale type: the name and every section title */
 .hero h1,
 .close__name,
-.bb__line {
+.bb__name,
+.events__title,
+.locus__title,
+.wall-title {
   font-family: var(--sc-font-display);
   font-stretch: 125%;
   font-weight: 800;
@@ -80,21 +83,24 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
 
 .index {
   position: relative; z-index: 4;
-  display: flex; justify-content: space-between; align-items: baseline;
+  display: flex; justify-content: flex-end; align-items: baseline;
   gap: var(--sc-5);
   padding: var(--sc-5) var(--sc-gutter) 0;
   font-size: var(--sc-t-sm);
 }
-.index__role { margin: 0; font-weight: 500; }
 .index__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--sc-5); }
 .index__links a {
   text-decoration: none;
   padding-block: .4rem;
-  background: linear-gradient(currentColor, currentColor) 0 calc(100% - .25rem) / 0 1px no-repeat;
+  /* an orange line that draws in under the link: on hover with a mouse, on
+     press with a finger */
+  background: linear-gradient(var(--sc-accent), var(--sc-accent)) 0 calc(100% - .2rem) / 0 2px no-repeat;
   transition: background-size var(--sc-d-fast) var(--sc-ease-out);
+  -webkit-tap-highlight-color: transparent;
 }
 .index__links a:hover,
-.index__links a:focus-visible { background-size: 100% 1px; }
+.index__links a:active,
+.index__links a:focus-visible { background-size: 100% 2px; }
 
 .hero__copy {
   position: relative; z-index: 3;
@@ -103,7 +109,7 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   gap: var(--sc-6);
   padding: clamp(2rem, 9svh, 6rem) var(--sc-gutter) clamp(1.5rem, 5svh, 3.5rem);
 }
-.hero h1 { font-size: clamp(3.2rem, 9.2vw, 10.5rem); }
+.hero h1 { font-size: clamp(3.2rem, 9.2vw, 10.5rem); color: var(--sc-accent); }
 .hero h1 span { display: block; }
 .hero__lede {
   order: -1;
@@ -114,6 +120,12 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   font-size: clamp(1.2rem, 1.85vw, 1.85rem);
   line-height: 1.26;
   letter-spacing: -0.018em;
+}
+/* Laptop and desktop: the summary sits midway between the index line and the
+   name, level with the pieces beside it, not tight under the index. The auto
+   margins take up the spare height, so the name stays exactly where it was. */
+@media (min-width: 761px) {
+  .hero__lede { margin-block: auto; }
 }
 
 /* The cluster: real pieces on three planes. It scales as one unit, so the
@@ -146,7 +158,7 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
 .c-hiring  { width: 34%; left: 30%; top: 27%; }
 .c-promo   { width: 30%; left: 70%; top: 27%; }
 .c-burn    { width: 50%; left: 44%; top: 49%; }
-.c-well    { width: 32%; left: 66%; top: 78%; }
+.c-tin     { width: 27%; left: 68%; top: 73%; }
 
 /* =========================================================
    A CASE
@@ -159,17 +171,12 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   gap: var(--sc-3) clamp(1.5rem, 5vw, 5rem);
   align-items: baseline;
 }
-.case__top h2 { font-size: var(--sc-t-2xl); }
+/* Section titles: two short lines each, the same size as "Pitch decks". */
+.wall-title { font-size: clamp(2.6rem, 7.4vw, 7.5rem); }
+.wall-title span { display: block; }
+/* Locus: the big title, with the role sitting on its baseline to the right */
+.locus-brief .case__top { grid-template-columns: auto minmax(0, 1fr); gap: var(--sc-3) clamp(1rem, 2.5vw, 2.5rem); align-items: last baseline; }
 .case__role { margin: 0; font-size: var(--sc-t-base); font-weight: 500; color: var(--sc-ink-soft); }
-.case__lead {
-  margin: 0;
-  max-width: 40ch;
-  font-family: var(--sc-font-display);
-  font-weight: 500;
-  font-size: var(--sc-t-lg);
-  line-height: 1.3;
-  letter-spacing: -0.014em;
-}
 .case__text {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -211,33 +218,105 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
 }
 .feature__text { margin: 0; max-width: 46ch; line-height: 1.55; }
 
-/* The example told in order, one step per stage of the launch. Four across on
-   a wide screen, two by two on a narrower one, each under its own rule with a
-   plain label saying when. */
-.steps {
-  grid-column: 1 / -1;
+/* The example told in order, as rows that open. Each row is a stage of the
+   launch: a number, a name and an arrow. Opening one shows what went out at
+   that stage and why. Only one is open at a time. The rows are light on the
+   navy; the open one turns dark, so it is plain which one is being read. */
+.stages { grid-column: 1 / -1; display: grid; gap: .6rem; margin-top: clamp(1rem, 2.5vw, 2rem); }
+.stage {
+  background: #F3F1EA;
+  color: #111214;
+  border-radius: 16px;
+  transition: background-color var(--sc-d-fast) var(--sc-ease-out), color var(--sc-d-fast) var(--sc-ease-out);
+}
+.stage[open] { background: var(--black); color: #F3F1EA; }
+.stage__head {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sc-5) clamp(1.25rem, 2.6vw, 2.75rem);
-  margin: clamp(1rem, 2.5vw, 2rem) 0 0;
-  padding: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.9rem, 2.4vw, 2rem);
+  padding: clamp(.9rem, 1.6vw, 1.25rem) clamp(1rem, 1.8vw, 1.5rem);
+  cursor: pointer;
   list-style: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.steps li { padding-top: var(--sc-4); border-top: 1px solid var(--sc-hairline-strong); }
-.steps__when {
-  margin: 0 0 var(--sc-2);
-  font-family: var(--sc-font-text);
-  font-size: var(--sc-t-sm);
+.stage__head::-webkit-details-marker { display: none; }
+.stage__head:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: -5px; border-radius: 16px; }
+.stage__num {
+  padding: .2rem .55rem;
+  border: 1px solid color-mix(in oklab, var(--sc-accent) 55%, transparent);
+  border-radius: 99px;
+  font-size: var(--sc-t-xs, .75rem);
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0;
-  color: var(--sc-ink-soft);
+  letter-spacing: .04em;
+  color: var(--sc-accent);
+  font-variant-numeric: tabular-nums;
 }
-.steps p { margin: 0; max-width: 36ch; line-height: 1.55; }
-.feature__also { grid-column: 1 / -1; margin: var(--sc-3) 0 0; line-height: 1.55; }
-@media (min-width: 761px) and (max-width: 1100px) {
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sc-5) clamp(1.5rem, 5vw, 5rem); }
+.stage__title {
+  margin: 0;
+  font-family: var(--sc-font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: var(--sc-t-lg);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
+.stage__btn {
+  display: grid; place-items: center;
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  background: var(--sc-accent);
+  color: #111214;
+  transition: transform var(--sc-d-fast) var(--sc-ease-out);
+}
+.stage[open] .stage__btn { transform: rotate(90deg); }
+.stage__head:hover .stage__btn { transform: scale(1.08); }
+.stage[open] .stage__head:hover .stage__btn { transform: rotate(90deg) scale(1.08); }
+.stage__body {
+  /* lines up under the title, past the number */
+  padding: 0 clamp(1rem, 1.8vw, 1.5rem) clamp(1.1rem, 2vw, 1.6rem) calc(clamp(1rem, 1.8vw, 1.5rem) + 3.1rem + clamp(.9rem, 2.4vw, 2rem));
+  animation: stage-in 320ms var(--sc-ease-out) both;
+}
+@keyframes stage-in { from { opacity: 0; transform: translate3d(0, -6px, 0); } to { opacity: 1; transform: none; } }
+.stage__body p { margin: 0; max-width: 46ch; font-size: var(--sc-t-sm); line-height: 1.55; color: #C9CED6; }
+/* the launch video, inside its row: there when the row is opened */
+.stage__body:has(+ .stage__video) { padding-bottom: clamp(.8rem, 1.4vw, 1.1rem); }
+.stage__video {
+  padding: 0 clamp(1rem, 1.8vw, 1.5rem) clamp(1rem, 1.8vw, 1.5rem);
+  animation: stage-in 320ms var(--sc-ease-out) both;
+}
+.stage__video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+
+/* The Array example: the telling on the left, three pieces on the right. The
+   pieces sit on three depths and slide past each other as the page scrolls,
+   the way the title wall does: the posts hang back, the robot comes forward.
+   --sc-p is the section's scroll progress, 0 to 1, set by the engine. */
+.feature--array {
+  grid-template-columns: minmax(0, 5.7fr) minmax(0, 6.3fr);
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+.feature--array > .feature__title { max-width: 16ch; }
+.feature--array > .feature__title,
+.feature--array > .feature__text,
+.feature--array > .stages { grid-column: 1; }
+.array-set {
+  grid-column: 2; grid-row: 1 / span 4;
+  align-self: center;
+  position: relative;
+  aspect-ratio: 1 / 1.04;
+}
+.array-set__piece {
+  position: absolute;
+  transform: translate3d(0, calc((var(--sc-p, .5) - .5) * var(--drift, 0px)), 0);
+  will-change: transform;
+}
+.array-set__piece img { display: block; width: 100%; height: auto; }
+.array-set__launch   { left: 0;   top: 0;   width: 44%; --drift: 110px; }
+.array-set__carousel { left: 10%; top: 62%; width: 34%; --drift: 40px; }
+.array-set__robot    { left: 30%; top: 10%; width: 70%; --drift: -120px; }
+.array-set__launch img, .array-set__carousel img { box-shadow: var(--sc-e3); }
+.array-set__robot img { filter: drop-shadow(0 26px 28px rgb(0 0 0 / .45)) drop-shadow(0 4px 6px rgb(0 0 0 / .3)); }
 
 /* =========================================================
    2. LOCUS ROBOTICS
@@ -255,22 +334,23 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
 }
 /* One column pinned to the stage width: the rail is wider than the screen on
    purpose, and must not stretch the header out with it. */
-.locus__stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+/* The heading and the strip are one block near the top of the screen, with
+   only a small gap between them; the spare height goes underneath. */
+.locus__stage {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto;
+  align-content: start;
+  row-gap: clamp(.75rem, 2.4svh, 1.5rem);
+}
 
 .locus__head {
   display: flex; justify-content: space-between; align-items: flex-end;
   gap: var(--sc-6);
   padding: clamp(1.25rem, 5svh, 3.25rem) var(--sc-gutter) 0;
 }
-.locus__title {
-  margin: 0 0 1rem;
-  max-width: 16ch;
-  font-family: var(--sc-font-display);
-  font-weight: 500;
-  font-size: var(--sc-t-xl);
-  line-height: 1.1;
-  letter-spacing: -0.022em;
-}
+/* The title is set as large as the number it sits beside, on two lines, so
+   the two fill the band together. */
+.locus__title { font-size: clamp(2.6rem, 7.4vw, 7.5rem); margin-bottom: .14em; }
+.locus__title span { display: block; }
 
 /* The rate wheel. One digit window; the strip 3 4 5 6 7 is rolled by the act's
    own progress, so it runs forwards and backwards with the hand. */
@@ -301,18 +381,19 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   line-height: 1.35;
   color: var(--sc-ink-soft);
   text-align: right;
-  white-space: nowrap;
+  /* two short lines beside the number, at any width */
+  max-width: 11.5rem;
+  text-wrap: balance;
 }
 
 .locus__rail {
-  --h: clamp(13rem, 52svh, 36rem);
+  --h: clamp(13rem, 56svh, 38rem);
   width: max-content;
-  height: 100%;
-  align-items: center;
+  align-items: flex-start;
   gap: clamp(1rem, 2.6vw, 2.75rem);
   padding-inline: var(--sc-gutter);
 }
-.piece { flex: none; width: min-content; }   /* as wide as its image, so the caption wraps under it */
+.piece { flex: none; width: min-content; }
 .piece img {
   height: var(--h); width: auto; max-width: none;
   border-radius: 3px;
@@ -320,18 +401,6 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
 }
 .piece--stack { display: grid; row-gap: calc(var(--h) * .04); }
 .piece--stack img { height: calc(var(--h) * .48); }
-.piece figcaption { margin-top: .8rem; font-size: var(--sc-t-sm); line-height: 1.4; color: var(--sc-ink-soft); }
-.piece--stack figcaption { margin-top: calc(.8rem - var(--h) * .04); }
-.locus__note {
-  flex: none;
-  margin: 0;
-  width: min(21rem, 72vw);
-  font-family: var(--sc-font-display);
-  font-weight: 500;
-  font-size: var(--sc-t-lg);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
 
 /* =========================================================
    3. CREATORS
@@ -344,6 +413,7 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   padding-block: var(--sc-section);
   overflow: hidden; overflow: clip;
 }
+.creators h2 { color: #fff; }
 .phones {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -359,34 +429,63 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   width: 100%; height: auto;
   filter: drop-shadow(0 30px 32px rgb(70 12 0 / .36)) drop-shadow(0 6px 8px rgb(70 12 0 / .24));
 }
-.phone figcaption { margin-top: var(--sc-4); font-size: var(--sc-t-sm); line-height: 1.4; }
 
-/* The featured account: its insights screen, with the three measures beside it. */
-.read {
+/* Two pages from one artist's media kit, side by side. */
+.shoot { margin-top: clamp(3.5rem, 9vw, 8rem); }
+.shoot__pages {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
-  align-items: center;
-  margin-top: clamp(3rem, 7vw, 6rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.6vw, 1.5rem);
 }
-.read__phone { max-width: 21rem; justify-self: center; width: 100%; }
-.read__phone img {
-  width: 100%; height: auto;
-  filter: drop-shadow(0 30px 32px rgb(70 12 0 / .36)) drop-shadow(0 6px 8px rgb(70 12 0 / .24));
+.shoot img {
+  display: block; width: 100%; height: auto;
+  box-shadow: 0 30px 32px rgb(70 12 0 / .30), 0 6px 8px rgb(70 12 0 / .20);
 }
-.read__caption { max-width: 30rem; }
-/* one sentence, one measure: each on its own line so they are not run together */
-.read__caption span {
-  display: block;
-  padding-block: clamp(.9rem, 1.8vw, 1.4rem);
-  border-top: 1px solid var(--sc-hairline-strong);
-  font-family: var(--sc-font-display);
-  font-weight: 500;
-  font-size: var(--sc-t-lg);
-  line-height: 1.3;
-  letter-spacing: -0.014em;
+
+/* =========================================================
+   4. EVENTS
+   Pitch decks for live events and the pieces that went with them. Each event
+   is a title, one line, and its images laid out as one block.
+   ========================================================= */
+.events { padding-block: var(--sc-section); }
+.events__title { font-size: clamp(2.6rem, 7.4vw, 7.5rem); }
+/* a deck is its name and its pages, nothing else; an orange rule sets each
+   one off from the last */
+.event { row-gap: 0; border-top: 2px solid var(--sc-accent); }
+.event .feature__title { grid-column: 1 / -1; max-width: none; }
+.shots {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: clamp(.75rem, 1.4vw, 1.25rem);
+  align-items: start;
+  margin-top: clamp(1rem, 2.5vw, 2rem);
 }
-.read__caption span:last-child { border-bottom: 1px solid var(--sc-hairline-strong); }
+.shots figure { position: relative; }
+.shots img { display: block; width: 100%; height: auto; box-shadow: var(--sc-e2); }
+/* a cut-out object, not a flat page: shadow follows its outline */
+.shots__bare img {
+  box-shadow: none;
+  filter: drop-shadow(0 18px 20px hsl(230 30% 8% / .24)) drop-shadow(0 3px 5px hsl(230 30% 8% / .18));
+}
+/* The billboard across the top; two deck pages stacked on the left; the tall
+   sponsor graphic on the right, filling the height of the two pages. */
+.shots--pssc { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.shots--pssc .shots__wide { grid-column: 1 / -1; }
+.shots--pssc .shots__a { grid-column: 1; grid-row: 2; }
+.shots--pssc .shots__b { grid-column: 1; grid-row: 3; }
+.shots--pssc .shots__tall { grid-column: 2; grid-row: 2 / span 2; align-self: stretch; }
+.shots--pssc .shots__tall img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.shots--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* SMYLE Fest: two pages side by side, and the VIP passes hanging from the
+   rule above the deck's name, down over the right-hand page */
+.event:has(.shots--smyle) { position: relative; }
+.shots--smyle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots--smyle .shots__bare {
+  position: absolute; z-index: 2;
+  top: 0; right: clamp(0rem, 2.5vw, 2.5rem);
+  width: 21%;
+}
 
 /* =========================================================
    4. BANDAGE BUDDIES
@@ -404,17 +503,43 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   gap: clamp(1.5rem, 5vw, 5rem);
   padding-inline: var(--sc-gutter);
 }
-.bb__copy { max-width: 38rem; }
-.bb__line span { color: var(--sc-accent); }
-.bb__line { font-size: clamp(2.3rem, 5.4vw, 5.4rem); line-height: .9; max-width: 11ch; }
-.bb__name {
-  margin: 0 0 var(--sc-4);
-  font-family: var(--sc-font-text);
-  font-stretch: 100%;
-  font-size: var(--sc-t-sm); font-weight: 500; line-height: 1.3; letter-spacing: 0;
-  color: var(--sc-ink-soft);
+.bb__copy { max-width: 43rem; }
+.bb__name { font-size: clamp(2.6rem, 6.4vw, 6.6rem); max-width: 9ch; }
+.bb__line {
+  margin: var(--sc-5) 0 0;
+  max-width: 15ch;
+  font-family: var(--sc-font-display);
+  font-stretch: 112%;
+  font-weight: 600;
+  font-size: var(--sc-t-xl);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
-.bb__text { margin: var(--sc-5) 0 0; max-width: 40ch; line-height: 1.55; color: var(--sc-ink-soft); }
+.bb__line span { color: var(--sc-accent); }
+/* The tin, front and back, under the tagline. The two turn a little against
+   each other while the storefront scrolls beside them. */
+.bb__tins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 2.4vw, 2.5rem);
+  /* As wide as the room allows: from the page edge to just short of the
+     characters standing on the storefront's corner. That corner is worked out
+     from the storefront's own size (its height, times 762/1180 for its width,
+     times 1.46 because the characters reach 46% of that width further left).
+     The 70svh term stops the pair growing taller than a short window can hold. */
+  width: min(100%, 70svh,
+             calc(100vw - 2 * var(--sc-gutter) - clamp(0rem, 3vw, 4rem) - min(80svh, 46rem) * 0.943 - 1.75rem));
+  margin-top: clamp(1.25rem, 4svh, 2.75rem);
+}
+.bb__tin {
+  transform:
+    translate3d(0, calc((var(--sc-p, .5) - .5) * var(--drift, 0px)), 0)
+    rotate(calc((var(--sc-p, .5) - .5) * var(--turn, 0deg)));
+  will-change: transform;
+}
+.bb__tin:nth-child(1) { --drift: -28px; --turn: -10deg; }
+.bb__tin:nth-child(2) { --drift: 28px;  --turn: 10deg; margin-top: 12%; }
+.bb__tin img { display: block; width: 100%; height: auto; filter: drop-shadow(0 26px 30px rgb(0 0 0 / .7)); }
 
 /* The storefront holds still as a window while the page scrolls inside it. */
 .bb__show {
@@ -443,6 +568,26 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   filter: drop-shadow(0 22px 28px rgb(0 0 0 / .6));
 }
 
+/* The launch deck from the same project, on the same ground, once the
+   storefront has let go. It overlaps the section above by a hair so no seam of
+   the page colour can show between the two blacks. */
+.bb-box {
+  position: relative; z-index: 1;
+  background: var(--black);
+  --sc-ink: #F4F1EA; --sc-ink-soft: #B5B1A8;
+  color: var(--sc-ink);
+  margin-top: -2px;
+  padding-block: calc(clamp(1rem, 5vw, 4rem) + 2px) var(--sc-section);
+  overflow: hidden; overflow: clip;
+}
+/* three pages of the launch deck, the same project */
+.bb-box__deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.4vw, 1.25rem);
+}
+.bb-box__deck img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 30px 60px -30px rgb(0 0 0 / .9); }
+
 /* =========================================================
    5. SELECTED DESIGN WORK
    ========================================================= */
@@ -457,16 +602,14 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
 .pack__item--bewell { padding-bottom: clamp(0rem, 9vw, 8rem); }
 .pack__obj img { width: 100%; height: auto; }
 .pack__item--bewell .pack__obj img { filter: drop-shadow(0 26px 30px hsl(28 25% 18% / .30)); }
-.pack__name {
-  margin-top: var(--sc-5);
-  font-family: var(--sc-font-display);
-  font-weight: 500;
-  font-size: var(--sc-t-lg);
-  line-height: 1.2;
-  letter-spacing: -0.018em;
-  color: var(--sc-ink-soft);
+/* second row: the tin, smaller and raised, beside the pouches */
+.pack__row--b {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  margin-top: clamp(3.5rem, 9vw, 8rem);
 }
-.pack__name b { font-weight: 700; color: var(--sc-ink); }
+.pack__item--tin { padding-bottom: clamp(0rem, 6vw, 5rem); }
+.pack__item--tin .pack__obj { width: min(100%, 20rem); margin-inline: auto; }
+.pack__item--tin .pack__obj img { filter: drop-shadow(0 24px 26px hsl(230 30% 8% / .28)) drop-shadow(0 4px 6px hsl(230 30% 8% / .18)); }
 
 /* =========================================================
    6. CLOSE
@@ -478,22 +621,47 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   padding-block: var(--sc-section) var(--sc-5);
   overflow: hidden; overflow: clip;
 }
-.close__cta { margin: 0; }
+/* the button sits on the same columns as the skill tiles, so it is exactly one
+   tile wide */
+.close__cta { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .6rem; }
 .btn {
   display: inline-flex; align-items: center;
-  padding: .85rem 1.4rem;
+  padding: clamp(.9rem, 1.6vw, 1.25rem) clamp(1rem, 1.8vw, 1.5rem);
   background: var(--sc-accent); color: #111214;
   font-family: var(--sc-font-display);
-  font-weight: 700; font-size: var(--sc-t-base); letter-spacing: -0.01em;
+  font-stretch: 112%;
+  font-weight: 700; font-size: var(--sc-t-base); line-height: 1.15; letter-spacing: -0.015em;
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: 16px;                    /* the same tile shape as the skills above it */
   transition: background-color var(--sc-d-fast) var(--sc-ease-out);
 }
 .btn:not([href]) { display: none; }   /* with scripts off the address is shown as text instead */
 .btn:hover { background: #F3F1EA; }
 .btn:focus-visible { outline-color: #F3F1EA; }
 .close__mail { margin: var(--sc-4) 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
-.close__tools { margin: var(--sc-6) 0 0; max-width: 64ch; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+/* Skills: a tile each, the same rounded shape as the Array rows, in the
+   footer's own colours */
+.skills { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+.skills__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: .6rem;
+  margin: clamp(1.25rem, 3vw, 2.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.skills__list li {
+  padding: clamp(.9rem, 1.6vw, 1.25rem) clamp(1rem, 1.8vw, 1.5rem);
+  border-radius: 16px;
+  background: rgb(243 241 234 / .07);
+  font-family: var(--sc-font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: var(--sc-t-base);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--sc-ink-soft);
+}
 .close__name { margin-top: clamp(2.5rem, 7vw, 6rem); font-size: clamp(3.2rem, 12.4vw, 15rem); line-height: .84; }
 .close__name span { display: block; }
 .close__foot {
@@ -502,6 +670,7 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   font-size: var(--sc-t-xs);
   color: var(--sc-ink-soft);
 }
+.close__foot a { color: var(--sc-accent); }
 
 /* =========================================================
    SMALLER SCREENS
@@ -514,12 +683,12 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
     gap: var(--sc-5);
     padding-block: var(--sc-5);
   }
-  .bb__show { height: max(11rem, min(44svh, calc(100svh - 23rem))); justify-self: end; margin-right: 0; }
+  .bb__show { height: max(11rem, min(44svh, calc(100svh - 30.5rem))); justify-self: end; margin-right: 0; }
+  .bb__tins { width: min(100%, 13.5rem); margin-top: var(--sc-3); }
   /* start the characters at the page gutter, whatever width the frame lands on */
   .bb__crew { left: calc(100% - 100vw + 2 * var(--sc-gutter)); width: 100%; bottom: -3%; }
-  .bb__line { font-size: clamp(2.1rem, 11vw, 3.6rem); }
-  .bb__name { margin-bottom: var(--sc-3); }
-  .bb__text { margin-top: var(--sc-4); font-size: var(--sc-t-sm); max-width: none; }
+  .bb__name { font-size: clamp(2.3rem, 12vw, 4rem); }
+  .bb__line { margin-top: var(--sc-3); font-size: var(--sc-t-lg); }
 }
 
 /* A phone on its side is too short to stack the line over the storefront,
@@ -532,8 +701,9 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   }
   .bb__show { height: 80svh; justify-self: auto; margin-right: clamp(0rem, 3vw, 2rem); }
   .bb__crew { left: -46%; bottom: -4%; width: 86%; }
-  .bb__line { font-size: clamp(1.6rem, 5.4vw, 2.9rem); }
-  .bb__text { margin-top: var(--sc-3); }
+  .bb__name { font-size: clamp(1.8rem, 6vw, 3.2rem); }
+  .bb__tins { width: min(100%, 8.5rem); margin-top: var(--sc-2); }
+  .bb__line { margin-top: var(--sc-2); font-size: var(--sc-t-base); }
 }
 
 @media (max-width: 760px) {
@@ -552,36 +722,50 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   .c-hiring  { width: 42%; left: 22%; top: 22%; }
   .c-promo   { width: 38%; left: 66%; top: 24%; }
   .c-burn    { width: 66%; left: 30%; top: 44%; }
-  .c-well    { width: 46%; left: 58%; top: 68%; }
+  .c-tin     { width: 37%; left: 61%; top: 63%; }
 
-  .case__top, .case__text, .feature { grid-template-columns: minmax(0, 1fr); }
-  .case__text p, .case__lead, .feature__text { max-width: none; }
-  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--sc-4); }
-  .steps p { max-width: none; }
+  .case__top, .locus-brief .case__top, .case__text, .feature { grid-template-columns: minmax(0, 1fr); }
+  .case__text p, .feature__text { max-width: none; }
+  .array-set { grid-column: 1; grid-row: auto; width: min(100%, 24rem); margin: var(--sc-3) auto var(--sc-5); }
+  .stage__body { padding-left: clamp(1rem, 1.8vw, 1.5rem); }
+  .stage__body p { max-width: none; }
+  .array-set__launch { --drift: 50px; } .array-set__carousel { --drift: 20px; } .array-set__robot { --drift: -50px; }
+  .bb-box__deck { grid-template-columns: minmax(0, 1fr); }
   .feature__title { max-width: none; }
 
   .locus__head { flex-direction: column; align-items: flex-start; gap: var(--sc-2); }
-  .locus__title { margin-bottom: 0; max-width: none; font-size: var(--sc-t-lg); }
+  /* on a phone the number leads and the title sits under it, next to the work */
+  .locus__title { order: 2; margin: var(--sc-3) 0 0; }
   .rate { flex-direction: row; }
   .rate__num { font-size: clamp(4.6rem, 27vw, 7.5rem); }
   .rate__cap { text-align: left; margin-bottom: .7rem; }
+  /* no taller than this on a phone: the last piece has to fit the screen's
+     width when the strip comes to rest */
   .locus__rail { --h: clamp(11rem, 46svh, 27rem); }
 
   /* three small phones stepping down, like stairs */
   .phones { gap: var(--sc-3); max-width: none; }
   .phone:nth-child(2) { margin-top: 12%; }
   .phone:nth-child(3) { margin-top: 24%; }
-  .phone figcaption { font-size: var(--sc-t-xs); }
 
-  .read { grid-template-columns: minmax(0, 1fr); gap: var(--sc-6); }
-  .read__phone { max-width: 15rem; justify-self: start; }
-  .read__caption { max-width: none; }
 
   .pack__row { grid-template-columns: minmax(0, 1fr); gap: var(--sc-7); }
   .pack__item--bewell { padding-bottom: 0; }
   .pack__item--bewell .pack__obj { width: 84%; margin-left: auto; }
+  .pack__item--tin { padding-bottom: 0; }
+  .pack__item--tin .pack__obj { width: 62%; margin-inline: 0; }
+  .shoot__pages { grid-template-columns: minmax(0, 1fr); }
+
+  .shots--pssc, .shots--pair, .shots--trio, .shots--smyle { grid-template-columns: minmax(0, 1fr); }
+  .shots--pssc .shots__wide, .shots--pssc .shots__a, .shots--pssc .shots__b,
+  .shots--pssc .shots__tall { grid-column: auto; grid-row: auto; }
+  .shots--pssc .shots__tall { max-width: 22rem; }
+  .shots--pssc .shots__tall img { position: static; height: auto; }
+  .shots--smyle .shots__bare { position: static; width: auto; max-width: 15rem; margin-inline: auto; }
 
   .close__foot { flex-wrap: wrap; }
+  .skills__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .close__cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 340px) {
@@ -599,12 +783,11 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   .hero h1 { font-size: clamp(2.2rem, 17svh, 4rem); }
 
   .locus__head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
-  .locus__title { font-size: var(--sc-t-base); max-width: 16ch; }
+  .locus__title { order: 0; margin-top: 0; font-size: clamp(1.4rem, 9svh, 2.4rem); }
   .rate { flex-direction: row-reverse; }
   .rate__num { font-size: clamp(3rem, 24svh, 5rem); }
   .rate__cap { text-align: right; }
   .locus__rail { --h: clamp(6rem, 34svh, 12rem); }
-  .piece { min-width: 16rem; }
 }
 
 /* Laptop-height windows: the top tightens so the name stays on the first screen */
@@ -617,8 +800,8 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
 /* Short, wide windows: keep the Locus header from eating the rail */
 @media (max-height: 620px) and (min-width: 761px) {
   .rate__num { font-size: clamp(4.5rem, 22svh, 9rem); }
+  .locus__title { font-size: clamp(2rem, 10.5svh, 4.4rem); }
   .locus__rail { --h: clamp(9rem, 40svh, 30rem); }
-  .piece { min-width: 16rem; }
 }
 
 /* Shorter still (a phone on its side, a squat laptop window): the title wall
@@ -654,6 +837,9 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   .bb__stage { padding-block: var(--sc-section); }
   .bb__page { transform: none; }
   .bb__frame { overflow-y: auto; }
+  .array-set__piece, .bb__tin { transform: none; }
+  .stage, .stage__btn { transition: none; }
+  .stage__body, .stage__video { animation: none; }
 }
 
 /* =========================================================
@@ -685,7 +871,7 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   [data-sc-in], [data-sc-stagger] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
-  [data-sc-parallax], .plane, .bb__page { transform: none !important; }
+  [data-sc-parallax], .plane, .bb__page, .array-set__piece, .bb__tin { transform: none !important; }
   .plane img { animation: none; }
 
   .hero { --hero-h: 34rem; }
@@ -707,9 +893,11 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   .piece img, .plane img, .bb__frame { box-shadow: none !important; }
   /* the phones in one row, so a page break cannot cut through one */
   .phones { gap: var(--sc-4); max-width: 30rem; margin-left: 0; }
-  .read__phone { max-width: 13rem; }
   .phone { margin-top: 0 !important; }
   .close__foot a { display: none; }
   .btn { background: none; color: inherit; padding: 0; text-decoration: underline; }
+  .shots img, .shoot img { box-shadow: none !important; }
+  .stage__video { display: none; }
+  .feature.event { break-inside: auto; }
   figure, .phones, .bb__show, .case__top, .case__text p, .feature, .close { break-inside: avoid; }
 }

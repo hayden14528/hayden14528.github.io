@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300..700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/scrollcraft.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/site.css?v=46">
 <script>
   /* The page starts in static mode (class "no-sc" on <html>: everything is
      visible and nothing is pinned, see site.css). This switches it off straight
@@ -56,12 +56,12 @@
 <section class="hero" data-hero>
 
   <header class="index">
-    <p class="index__role">Social media marketing &amp; content creation</p>
     <nav class="index__links" aria-label="Page index">
       <a href="#locus">Locus Robotics</a>
       <a href="#creators">Creators &amp; Artists</a>
+      <a href="#pitch-decks">Pitch decks</a>
       <a href="#bandage-buddies">Bandage Buddies</a>
-      <a href="#design-work">Design work</a>
+      <a href="#product-designs">Product designs</a>
     </nav>
   </header>
 
@@ -78,7 +78,7 @@
     </div>
     <div class="plane plane--near" data-depth="-0.11" data-lean="26">
       <img class="c-burn" src="assets/img/cut/burn-buddy-2.webp" width="1796" height="1208" alt="">
-      <img class="c-well" src="assets/img/cut/bewell.webp" width="1384" height="960" alt="">
+      <img class="c-tin" src="assets/img/cut/blood-buddy-front.webp" width="697" height="669" alt="">
     </div>
   </div>
 
@@ -90,55 +90,102 @@
 </section>
 
 <!-- ============ 2. LOCUS ROBOTICS ============ -->
-<section class="locus-brief" id="locus">
+<section class="locus-brief" id="locus" data-sc-act="flow">
   <div class="sc-wrap">
     <div class="case__top" data-sc-in>
-      <h2>Locus Robotics</h2>
-      <p class="case__role">Social Media Specialist · October 2025–September 2026</p>
+      <h2 class="wall-title">Locus <span>Robotics</span></h2>
+      <p class="case__role">Social Media Specialist</p>
     </div>
     <div class="case__text" data-sc-in data-sc-stagger="70">
       <p>When I took over social at Locus, the team was already posting on five channels. I went back through the posts to see which topics people responded to, which formats worked on each channel, and how often we were posting. That gave me a starting point for the calendar.</p>
       <p>I ran the calendar, filmed and edited video, took photos, and designed graphics. I used the post-level results to decide what to make next and shared what I learned with the executive team.</p>
     </div>
 
-    <article class="feature" data-sc-in>
+    <article class="feature feature--array" data-sc-in>
       <h3 class="feature__title">Launching Locus Array on social</h3>
-      <p class="feature__text">I led the social rollout for Locus Array, a new warehouse robot with its own picking arm. It launched at MODEX in April 2026. I developed the messaging, mapped out the posts leading up to the announcement, and made the content for them.</p>
-      <ol class="steps">
-        <li>
-          <h4 class="steps__when">The first posts</h4>
-          <p>The first posts were about the problem: why warehouses still need people to do the picking, and where current automation stops. They didn't name the product.</p>
-        </li>
-        <li>
-          <h4 class="steps__when">Early April</h4>
-          <p>Then I posted short teasers. They hinted that something was coming without showing what it was.</p>
-        </li>
-        <li>
-          <h4 class="steps__when">The launch</h4>
-          <p>I helped produce the launch video. I didn't film it, but I published it.</p>
-        </li>
-        <li>
-          <h4 class="steps__when">After the launch</h4>
-          <p>I cut clips from the launch video and from other videos we made about Array to keep the momentum of the launch going.</p>
-        </li>
-      </ol>
-      <p class="feature__also">I also worked with the team on materials for the sales deck.</p>
+      <p class="feature__text">I led the social rollout for Locus Array, a new warehouse robot with its own picking arm, which launched at MODEX in April 2026. I developed the messaging, planned the rollout in four phases, and produced the content for the lead-up.</p>
+      <div class="array-set">
+        <div class="array-set__piece array-set__launch">
+          <img src="assets/img/cut/array-launch.webp" width="900" height="1600" loading="lazy"
+               alt="Social graphic: MODEX 2026, Introducing Locus Array, built for the realities of modern warehouse operations. See it at booth B10704.">
+        </div>
+        <div class="array-set__piece array-set__carousel">
+          <img src="assets/img/cut/array-carousel-cover.webp" width="1000" height="988" loading="lazy"
+               alt="Carousel cover: What MODEX attendees said about Locus Array.">
+        </div>
+        <div class="array-set__piece array-set__robot">
+          <div data-sc-tilt="5">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/cut/locus-array-still.webp">
+              <img src="assets/img/cut/locus-array.webp" width="720" height="900" loading="lazy"
+                   alt="The Locus Array robot: a wheeled base carrying a picking arm and a tall rack of blue totes.">
+            </picture>
+          </div>
+        </div>
+      </div>
+      <div class="stages">
+        <details class="stage" name="array-stages" open>
+          <summary class="stage__head">
+            <span class="stage__num" aria-hidden="true">01.</span>
+            <h4 class="stage__title">Frame the problem</h4>
+            <span class="stage__btn"><svg class="stage__arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="stage__body">
+            <p>I opened with the labor problem warehouses face and why it calls for fully autonomous robots. The framing was deliberate: automation as a way to cover a labor gap, never as robots taking jobs. Array wasn't named in these posts, so the audience met the problem before they met the product.</p>
+          </div>
+        </details>
+        <details class="stage" name="array-stages">
+          <summary class="stage__head">
+            <span class="stage__num" aria-hidden="true">02.</span>
+            <h4 class="stage__title">Build anticipation</h4>
+            <span class="stage__btn"><svg class="stage__arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="stage__body">
+            <p>Many product launches run on hype: a flashy reveal, and a product that seems to appear overnight. We chose not to launch that way. The teasers, which started in March, were measured. They built some excitement about what was coming and showed enough to hold attention, without overselling a product people hadn't seen yet.</p>
+          </div>
+        </details>
+        <details class="stage" name="array-stages">
+          <summary class="stage__head">
+            <span class="stage__num" aria-hidden="true">03.</span>
+            <h4 class="stage__title">Launch at MODEX</h4>
+            <span class="stage__btn"><svg class="stage__arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="stage__body">
+            <p>We launched at MODEX because our audience was there. Many of the buyers and prospects we wanted to reach were at the show, and they could walk over and see Array in person the same day it was announced.</p>
+          </div>
+          <div class="stage__video">
+            <iframe src="https://www.youtube-nocookie.com/embed/qTQNCVOdK0Y" title="Locus Array launch video" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </details>
+        <details class="stage" name="array-stages">
+          <summary class="stage__head">
+            <span class="stage__num" aria-hidden="true">04.</span>
+            <h4 class="stage__title">Sustain momentum</h4>
+            <span class="stage__btn"><svg class="stage__arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="stage__body">
+            <p>After the launch, the goal was to keep showing Array off. Shorter clips from the launch video and our other Array footage showed more of the product, and a carousel shared what attendees said about it. That kept the launch relevant after the event.</p>
+          </div>
+        </details>
+      </div>
     </article>
   </div>
 </section>
 
 <!-- the result, with a few of the posts: the rate rolls from 3 to 7 as they pass -->
-<section class="locus" data-sc-act="pan" data-sc-span="3.6" aria-label="Posts made for Locus Robotics, with the engagement rate result">
+<section class="locus" data-sc-act="pan" data-sc-span="3.6" aria-label="Graphic designs for Locus Robotics, with the engagement rate result">
   <div class="locus__stage" data-sc-stage>
 
     <header class="locus__head">
-      <p class="locus__title">Some of the posts I made for Locus.</p>
+      <h3 class="locus__title">Graphic <span>designs</span></h3>
 
       <div class="rate">
         <p class="rate__num" aria-hidden="true">
           <span class="rate__win"><span class="rate__wheel"><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b></span></span><span class="rate__pct">%</span>
         </p>
-        <p class="rate__cap">Engagement rate<span class="sr-only">, from about 3% to about 7% in a year.</span></p>
+        <p class="rate__cap">Engagement rate growth over 12 months<span class="sr-only">, from about 3% to about 7%.</span></p>
       </div>
     </header>
 
@@ -146,26 +193,21 @@
       <figure class="piece">
         <img src="assets/img/cut/locus-blog-promo.webp" width="1300" height="1300"
              alt="Square social graphic headed Warehouse Insight, asking which warehouse automation model is right for your operation.">
-        <figcaption>A feed graphic promoting a Locus blog post that compares warehouse automation models. I designed it.</figcaption>
       </figure>
       <figure class="piece piece--stack">
         <img src="assets/img/cut/locus-nexera.webp" width="1500" height="500"
              alt="Co-branded banner with the Locus Robotics and Nexera logos on a blue to lime gradient.">
         <img src="assets/img/cut/locus-webinar.webp" width="1500" height="500" loading="lazy"
              alt="Webinar banner for Built for Fashion: Flexible Automation for Apparel Fulfillment, with a speaker headshot and date.">
-        <figcaption>Banners for the Nexera partnership announcement and a webinar on apparel fulfillment. I did the concept and artwork.</figcaption>
       </figure>
       <figure class="piece">
         <img src="assets/img/cut/locus-hiring.webp" width="1040" height="1300" loading="lazy"
              alt="Recruitment graphic reading Locus Robotics Is Hiring, listing four onsite roles beside photos of warehouse robots.">
-        <figcaption>A recruiting post for four onsite roles. I did the layout and production.</figcaption>
       </figure>
       <figure class="piece">
         <img src="assets/img/cut/locus-site-tours.webp" width="1040" height="1300" loading="lazy"
              alt="Customer Site Tour Experiences 2026, a dated timeline of European host companies.">
-        <figcaption>The 2026 customer site tour schedule, laid out as a timeline. I did the layout and production.</figcaption>
       </figure>
-      <p class="locus__note">Before anything went out, I ran it through AI agents I built to check it against the brand guidelines.</p>
     </div>
 
   </div>
@@ -175,53 +217,119 @@
 <section class="creators" id="creators" data-sc-act="flow">
   <div class="sc-wrap">
 
-    <div class="case__top" data-sc-in>
-      <h2>Creators &amp; Artists</h2>
-      <p class="case__lead">I work with creators and artists on what to post, and I shoot photos and video for their accounts. For the account featured here, I focused on Reels to reach new viewers and used Stories to stay in touch with people who already followed.</p>
-    </div>
-
-    <!-- the featured account: one month of Instagram insights, three separate measures -->
-    <figure class="read">
-      <div class="read__phone" data-sc-in>
-        <img src="assets/img/cut/phone-insights.webp" width="514" height="998" loading="lazy"
-             alt="Instagram insights for May 1 to May 30: 891,874 views, 8.2 percent from ads, 81.4 percent from non-followers. By content type: Reels 64.4 percent, Stories 34.9 percent, Posts 0.6 percent.">
-      </div>
-      <figcaption class="read__caption" data-sc-in data-sc-stagger="70">
-        <span>From May 1–30, the account recorded 891,874 views.</span>
-        <span>Reels accounted for 64.4% of views, and 81.4% of all views came from people who didn't follow the account.</span>
-        <span>Ads accounted for 8.2% of total views.</span>
-      </figcaption>
-    </figure>
+    <h2 class="wall-title creators__title" data-sc-in>Creators <span>&amp; Artists</span></h2>
 
     <div class="phones">
       <figure class="phone" data-sc-parallax="-0.7">
         <img src="assets/img/cut/phone-espinosa.webp" width="514" height="998" loading="lazy"
              alt="Instagram profile for Matthew Espinosa showing 5.1 million followers.">
-        <figcaption><b>Matthew Espinosa.</b> 5.1M followers.</figcaption>
       </figure>
       <figure class="phone" data-sc-parallax="0.5">
         <img src="assets/img/cut/phone-tiedye.webp" width="514" height="998" loading="lazy"
              alt="Instagram profile for TIEDYE(US) showing 102 thousand followers.">
-        <figcaption><b>TIEDYE(US).</b> 102K followers.</figcaption>
       </figure>
       <figure class="phone" data-sc-parallax="-0.4">
         <img src="assets/img/cut/phone-kidwiseman.webp" width="514" height="998" loading="lazy"
              alt="Instagram profile for KidWiseman showing 122 thousand followers.">
-        <figcaption><b>KidWiseman.</b> 122K followers.</figcaption>
       </figure>
     </div>
+
+    <figure class="shoot">
+      <div class="shoot__pages">
+        <img src="assets/img/cut/oren-kit-bio.webp" width="1600" height="1132" loading="lazy" data-sc-in
+             alt="Media kit page with a portrait of Oren Zigner and a short biography.">
+        <img src="assets/img/cut/oren-kit-photos.webp" width="1600" height="1132" loading="lazy" data-sc-in
+             alt="Media kit page with eight photos of Oren Zigner playing a set on a boat at sunset, laid out around the handle @orenzigner.">
+      </div>
+    </figure>
 
   </div>
 </section>
 
-<!-- ============ 4. BANDAGE BUDDIES ============ -->
+<!-- ============ 4. PITCH DECKS ============ -->
+<section class="events" id="pitch-decks" data-sc-act="flow">
+  <div class="sc-wrap">
+
+    <h2 class="events__title" data-sc-in>Pitch decks</h2>
+
+    <article class="feature event">
+      <h3 class="feature__title" data-sc-in>Record Breakers at the Palm Springs Surf Club</h3>
+      <div class="shots shots--pssc">
+        <figure class="shots__wide" data-sc-in>
+          <img src="assets/img/events/pssc-billboard.webp" width="2000" height="580" loading="lazy"
+               alt="Billboard artwork for Raha Live Record Breakers at the Palm Springs Surf Club: Colby Raha world record attempt, 100 mph jump over 23 BMW cars, June 21, with the NBD Invitational and sponsor logos.">
+        </figure>
+        <figure class="shots__a" data-sc-in>
+          <img src="assets/img/events/pssc-deck-attempt.webp" width="1600" height="900" loading="lazy"
+               alt="Deck page titled Colby Raha, World Record Breaking Attempt, with three photos of the rider and a row of stats.">
+        </figure>
+        <figure class="shots__b" data-sc-in>
+          <img src="assets/img/events/pssc-deck-media.webp" width="1600" height="900" loading="lazy"
+               alt="Deck page titled Media Strategy and Digital Reach, with a photo of the wave pool.">
+        </figure>
+        <figure class="shots__tall" data-sc-in>
+          <img src="assets/img/events/pssc-sponsors.webp" width="880" height="1570" loading="lazy"
+               alt="Vertical graphic thanking the sponsors of Record Breakers, with a rider mid-jump over a row of cars and the sponsor logos below.">
+        </figure>
+      </div>
+    </article>
+
+    <article class="feature event">
+      <h3 class="feature__title" data-sc-in>Record Breakers at Sturgis</h3>
+      <div class="shots shots--pair">
+        <figure data-sc-in>
+          <img src="assets/img/events/sturgis-deck-cover.webp" width="1600" height="900" loading="lazy"
+               alt="Deck cover: Record Breakers presents Colby Raha, world record attempt, 200 foot jump on a Harley V-Twin at the Thunderdome, Saturday August 2nd.">
+        </figure>
+        <figure data-sc-in>
+          <img src="assets/img/events/sturgis-deck-rally.webp" width="1600" height="900" loading="lazy"
+               alt="Deck page titled Sturgis Bike Rally 2025, with a photo of a rider doing a wheelie under the Thunderdome billboard.">
+        </figure>
+      </div>
+    </article>
+
+    <article class="feature event">
+      <h3 class="feature__title" data-sc-in>SMYLE Fest at Petco Park</h3>
+      <div class="shots shots--smyle">
+        <figure data-sc-in>
+          <img src="assets/img/events/smyle-deck-cover.webp" width="1600" height="900" loading="lazy"
+               alt="Deck cover with the SMYLE Co. smiley badge and the words SMYLE Fest at Petco Park.">
+        </figure>
+        <figure data-sc-in>
+          <img src="assets/img/events/smyle-deck-branding.webp" width="1600" height="900" loading="lazy"
+               alt="Deck page titled Branding Opportunities, with photos of festival stages.">
+        </figure>
+        <figure class="shots__bare" data-sc-in>
+          <img src="assets/img/events/smyle-vip-passes.webp" width="1042" height="1334" loading="lazy"
+               alt="Two SMYLE Fest VIP all-access passes on lanyards, one in a pink and purple gradient and one in black.">
+        </figure>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ 5. BANDAGE BUDDIES ============ -->
 <section class="bb" id="bandage-buddies" data-sc-act="pin" data-sc-span="1.9" aria-label="Bandage Buddies">
   <div class="bb__stage" data-sc-stage>
 
     <div class="bb__copy">
       <h2 class="bb__name">Bandage Buddies</h2>
       <p class="bb__line">For kids who earn <span>their scrapes.</span></p>
-      <p class="bb__text">I built Bandage Buddies around a familiar moment for kids who skate, bike, or snowboard: taking a fall and wanting to try again. I developed the brand positioning and tagline and built the Shopify site.</p>
+      <div class="bb__tins" data-sc-in>
+        <figure class="bb__tin">
+          <div data-sc-tilt="6">
+            <img src="assets/img/cut/blood-buddy-back.webp" width="682" height="662" loading="lazy"
+                 alt="The back of the Blood Buddy bandage box: a red case with a blue sleeve listing Flexy-Fabric adhesive bandages and a four sided seal.">
+          </div>
+        </figure>
+        <figure class="bb__tin">
+          <div data-sc-tilt="6">
+            <img src="assets/img/cut/blood-buddy-front.webp" width="697" height="669" loading="lazy"
+                 alt="The front of the Blood Buddy bandage box: the blood drop mascot above the assorted bandage designs, 50 count.">
+          </div>
+        </figure>
+      </div>
     </div>
 
     <div class="bb__show">
@@ -236,10 +344,24 @@
   </div>
 </section>
 
-<!-- ============ 5. SELECTED DESIGN WORK ============ -->
-<section class="pack" id="design-work" data-sc-act="flow">
+<!-- the same project: the bandage box, on the same black ground -->
+<section class="bb-box" aria-label="Bandage Buddies launch deck">
   <div class="sc-wrap">
-    <h2 data-sc-in>Selected design work</h2>
+    <div class="bb-box__deck">
+      <img src="assets/img/events/bb-deck-cover.webp" width="1600" height="900" loading="lazy" data-sc-in
+           alt="Deck cover: the Bandage Buddies logotype in fire and ice lettering, with the line For kids who earn their scrapes.">
+      <img src="assets/img/events/bb-deck-universe.webp" width="1600" height="900" loading="lazy" data-sc-in
+           alt="Deck page titled A character-driven universe, showing the three Bandage Buddies characters on the logotype above the line One universe, endless adventures.">
+      <img src="assets/img/events/bb-deck-market.webp" width="1600" height="898" loading="lazy" data-sc-in
+           alt="Deck page titled Go-To-Market, with three phases: direct launch, core culture retail, and mass retail scale.">
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PRODUCT DESIGNS ============ -->
+<section class="pack" id="product-designs" data-sc-act="flow">
+  <div class="sc-wrap">
+    <h2 class="wall-title" data-sc-in>Product <span>designs</span></h2>
 
     <div class="pack__row">
       <figure class="pack__item pack__item--burn" data-sc-in>
@@ -247,7 +369,6 @@
           <img src="assets/img/cut/burn-buddy-2.webp" width="1796" height="1208" loading="lazy"
                alt="Burn Buddy sunscreen spray in four SPF variants, 15 in red, 30 in orange, 50 in black and 100 in yellow, each with a flame mascot.">
         </div>
-        <figcaption class="pack__name"><b>Burn Buddy.</b> Sunscreen range.</figcaption>
       </figure>
 
       <figure class="pack__item pack__item--bewell" data-sc-in>
@@ -255,7 +376,22 @@
           <img src="assets/img/cut/bewell.webp" width="1384" height="960" loading="lazy"
                alt="BE WELL Supercharged Coffee can for Colombian Cold Brew beside its flat label artwork.">
         </div>
-        <figcaption class="pack__name"><b>BE WELL.</b> Cold brew can.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pack__row pack__row--b">
+      <figure class="pack__item pack__item--tin" data-sc-in>
+        <div class="pack__obj" data-sc-tilt="5">
+          <img src="assets/img/cut/blood-buddy-front.webp" width="697" height="669" loading="lazy"
+               alt="The Blood Buddy bandage tin: a red case with a blue sleeve, the blood drop mascot and the assorted bandage designs, 50 count.">
+        </div>
+      </figure>
+
+      <figure class="pack__item pack__item--tribals" data-sc-in>
+        <div class="pack__obj">
+          <img src="assets/img/cut/plant-tribals.webp" width="1800" height="882" loading="lazy"
+               alt="Three Plant Tribals pouches in navy, teal and red, named Rest + Renew, Second Wind and Rise + Shine.">
+        </div>
       </figure>
     </div>
   </div>
@@ -263,22 +399,40 @@
 
 </main>
 
-<!-- ============ 6. CONTACT ============ -->
+<!-- ============ 7. CONTACT ============ -->
 <footer class="close" id="contact">
   <div class="sc-wrap">
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 class="skills__title" id="skills-title">Skills</h2>
+      <ul class="skills__list">
+        <li>Sprout Social</li>
+        <li>Meta Ads</li>
+        <li>Google Ads</li>
+        <li>LinkedIn Analytics</li>
+        <li>Premiere Pro</li>
+        <li>After Effects</li>
+        <li>Photoshop</li>
+        <li>Illustrator</li>
+        <li>InDesign</li>
+        <li>Shopify</li>
+        <li>WordPress</li>
+        <li>ChatGPT</li>
+        <li>Claude</li>
+      </ul>
+    </section>
+
     <!-- The address is written in two halves and joined in the browser, so it
          never sits whole in the page for spam harvesters to collect. -->
     <p class="close__cta"><a class="btn" id="mail" data-u="haydenlevinson.hl" data-h="gmail.com">Email Hayden</a></p>
     <script>(function (a) { a.href = 'mailto:' + a.dataset.u + '@' + a.dataset.h; })(document.getElementById('mail'));</script>
     <noscript><p class="close__mail">Email: haydenlevinson.hl (at) gmail.com</p></noscript>
 
-    <p class="close__tools">Sprout Social, Meta Ads, Google Ads, LinkedIn Analytics, Premiere Pro, After Effects, Photoshop, Illustrator, InDesign, Shopify, WordPress, ChatGPT and Claude.</p>
     <p class="close__name" aria-hidden="true">Hayden <span>Levinson</span></p>
     <p class="close__foot"><span>© <span id="year">2026</span> Hayden Levinson</span> <a href="#top">Back to top</a></p>
   </div>
 </footer>
 
 <script src="js/scrollcraft.js?v=1"></script>
-<script src="js/site.js?v=3"></script>
+<script src="js/site.js?v=5"></script>
 </body>
 </html>

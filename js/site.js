@@ -9,6 +9,36 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  /* ---------- Array stages: print them all ----------
+     On screen one stage is open at a time. On paper there is no clicking, so
+     every stage is opened for the print and put back afterwards.         */
+  var stages = document.querySelectorAll('.stage');
+  if (stages.length) {
+    // A video left playing in a row that has been closed would carry on as
+    // sound with no picture. Loading it afresh stops it.
+    Array.prototype.forEach.call(stages, function (stage) {
+      var frame = stage.querySelector('.stage__video iframe');
+      if (!frame) return;
+      stage.addEventListener('toggle', function () {
+        if (!stage.open) frame.src = frame.src;
+      });
+    });
+    var wasOpen = [];
+    window.addEventListener('beforeprint', function () {
+      for (var i = 0; i < stages.length; i++) {
+        wasOpen[i] = stages[i].open;
+        stages[i].removeAttribute('name');     // the shared name is what closes the others
+        stages[i].open = true;
+      }
+    });
+    window.addEventListener('afterprint', function () {
+      for (var i = 0; i < stages.length; i++) {
+        stages[i].open = !!wasOpen[i];
+        stages[i].setAttribute('name', 'array-stages');
+      }
+    });
+  }
+
   // If the engine is missing or fails to start, the page falls back to static
   // mode (see the script in the head of index.html), so carry on without it.
   var api = null;
