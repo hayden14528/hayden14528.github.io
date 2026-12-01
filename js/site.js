@@ -48,6 +48,15 @@
     window.addEventListener('load', fitReels);
   }
 
+  /* ---------- The looping clip: still for reduced motion ----------
+     Visitors who ask for less motion get the first frame and a play button. */
+  var clip = document.querySelector('.shoot__clip');
+  if (clip && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    clip.removeAttribute('autoplay');
+    clip.pause();
+    clip.controls = true;
+  }
+
   /* ---------- Array stages: print them all ----------
      On screen one stage is open at a time. On paper there is no clicking, so
      every stage is opened for the print and put back afterwards.         */
