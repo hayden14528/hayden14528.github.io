@@ -414,6 +414,15 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   overflow: hidden; overflow: clip;
 }
 .creators h2 { color: #fff; }
+.creators__text {
+  margin: clamp(1.5rem, 3.5vw, 3rem) 0 0;
+  max-width: 34em;
+  font-family: var(--sc-font-display);
+  font-weight: 500;
+  font-size: var(--sc-t-lg);
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+}
 .phones {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
