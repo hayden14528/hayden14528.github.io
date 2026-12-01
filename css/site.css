@@ -285,6 +285,27 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   padding: 0 clamp(1rem, 1.8vw, 1.5rem) clamp(1rem, 1.8vw, 1.5rem);
   animation: stage-in 320ms var(--sc-ease-out) both;
 }
+/* Short-form video: vertical players, four across */
+.feature--shorts { grid-template-columns: minmax(0, 1fr); }
+.feature--shorts .feature__title { max-width: none; }
+.shorts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.6rem, 1.6vw, 1.5rem); align-items: start; margin-top: var(--sc-4); }
+.shorts__item iframe { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border: 0; border-radius: 16px; background: #000; }
+/* A LinkedIn post is laid out by LinkedIn at 504 x 934. It is drawn at that
+   size and scaled to its column (--li-scale is set in site.js), so it keeps
+   its proportions next to the vertical videos. */
+.shorts__item--li { --li-h: 934; position: relative; aspect-ratio: 504 / var(--li-h); overflow: hidden; border-radius: 16px; background: #fff; }
+.shorts__item--li iframe {
+  position: absolute; left: 0; top: 0;
+  width: 504px; height: calc(var(--li-h) * 1px); aspect-ratio: auto; border-radius: 0; background: #fff;
+  transform-origin: 0 0; transform: scale(var(--li-scale, .6));
+}
+/* A compact LinkedIn post holds a vertical video in the middle of a wide card.
+   This shows only that middle strip, so it reads as a vertical player. */
+.shorts__item--crop { aspect-ratio: 9 / 16; background: #000; }
+.shorts__item--crop iframe {
+  left: 50%;
+  transform: scale(var(--li-scale, 1.6)) translate(-252px, calc(var(--li-crop, 0) * -1px));
+}
 .stage__video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
 
 /* The Array example: the telling on the left, three pieces on the right. The
@@ -440,6 +461,34 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
 }
 
 /* Two pages from one artist's media kit, side by side. */
+/* One month of reach: the figure on the left, the insights screen on the right */
+.reach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+  margin-top: clamp(3.5rem, 9vw, 8rem);
+}
+.reach__num {
+  margin: 0;
+  font-family: var(--sc-font-display);
+  font-stretch: 125%; font-weight: 800;
+  font-size: clamp(3.4rem, 9.6vw, 9.5rem); white-space: nowrap;
+  line-height: .86; letter-spacing: -0.035em;
+  color: #fff;
+}
+.reach__cap {
+  margin: clamp(.75rem, 1.6vw, 1.5rem) 0 0;
+  max-width: 22em;
+  font-family: var(--sc-font-display);
+  font-weight: 500; font-size: var(--sc-t-lg);
+  line-height: 1.3; letter-spacing: -0.012em;
+}
+.reach__phone { margin: 0; }
+.reach__phone img {
+  display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 30px 32px rgb(70 12 0 / .36)) drop-shadow(0 6px 8px rgb(70 12 0 / .24));
+}
 .shoot { margin-top: clamp(3.5rem, 9vw, 8rem); }
 .shoot__pages {
   display: grid;
@@ -764,6 +813,9 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   .pack__item--tin { padding-bottom: 0; }
   .pack__item--tin .pack__obj { width: 62%; margin-inline: 0; }
   .shoot__pages { grid-template-columns: minmax(0, 1fr); }
+  .shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reach { grid-template-columns: minmax(0, 1fr); }
+  .reach__phone { width: min(62%, 15rem); margin-inline: auto; }
 
   .shots--pssc, .shots--pair, .shots--trio, .shots--smyle { grid-template-columns: minmax(0, 1fr); }
   .shots--pssc .shots__wide, .shots--pssc .shots__a, .shots--pssc .shots__b,
@@ -906,7 +958,7 @@ figcaption b { font-weight: 500; color: var(--sc-ink); }
   .close__foot a { display: none; }
   .btn { background: none; color: inherit; padding: 0; text-decoration: underline; }
   .shots img, .shoot img { box-shadow: none !important; }
-  .stage__video { display: none; }
+  .stage__video, .feature--shorts { display: none; }
   .feature.event { break-inside: auto; }
   figure, .phones, .bb__show, .case__top, .case__text p, .feature, .close { break-inside: avoid; }
 }

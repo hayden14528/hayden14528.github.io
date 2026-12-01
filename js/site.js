@@ -9,6 +9,30 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  /* ---------- LinkedIn posts: scale to the column ----------
+     LinkedIn lays its embed out at 504px wide. The frame is drawn at that
+     size and scaled down to whatever width its column has.               */
+  var liPosts = document.querySelectorAll('.shorts__item--li');
+  if (liPosts.length) {
+    var fitPosts = function () {
+      Array.prototype.forEach.call(liPosts, function (el) {
+        if (!el.clientWidth) return;
+        var scale = el.clientWidth / 504;
+        if (el.classList.contains('shorts__item--crop')) {
+          // fill the column's height with the card, less any strip cut off the top
+          var cs = getComputedStyle(el);
+          var h = parseFloat(cs.getPropertyValue('--li-h')) || 399;
+          var cut = parseFloat(cs.getPropertyValue('--li-crop')) || 0;
+          scale = el.clientHeight / (h - cut);
+        }
+        el.style.setProperty('--li-scale', scale.toFixed(4));
+      });
+    };
+    fitPosts();
+    window.addEventListener('resize', fitPosts);
+    window.addEventListener('load', fitPosts);
+  }
+
   /* ---------- Array stages: print them all ----------
      On screen one stage is open at a time. On paper there is no clicking, so
      every stage is opened for the print and put back afterwards.         */
