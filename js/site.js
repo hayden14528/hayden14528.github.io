@@ -33,6 +33,21 @@
     window.addEventListener('load', fitPosts);
   }
 
+  /* ---------- Instagram reel: scale to the column ---------- */
+  var reels = document.querySelectorAll('.reach__reel');
+  if (reels.length) {
+    var fitReels = function () {
+      Array.prototype.forEach.call(reels, function (el) {
+        if (!el.clientWidth) return;
+        var w = parseFloat(getComputedStyle(el).getPropertyValue('--ig-w')) || 228;   // the video's width inside the card
+        el.style.setProperty('--ig-scale', (el.clientWidth / w).toFixed(4));
+      });
+    };
+    fitReels();
+    window.addEventListener('resize', fitReels);
+    window.addEventListener('load', fitReels);
+  }
+
   /* ---------- Array stages: print them all ----------
      On screen one stage is open at a time. On paper there is no clicking, so
      every stage is opened for the print and put back afterwards.         */
